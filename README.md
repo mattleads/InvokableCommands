@@ -52,7 +52,22 @@ php bin/console app:deploy-server us-east-1 --size=huge
 #  - size: The value you selected is not a valid choice.
 ```
 
-### 3. Declarative Interaction with `#[Ask]`
+### 3. Complex Mapping & Interaction (`app:report:generate`)
+
+Demonstrates combining `#[MapInput]`, `#[ValidateInput]`, and custom `#[Interact]` logic.
+
+**Valid Usage (Direct):**
+```bash
+php bin/console app:report:generate sales --period=monthly --format=csv --email=test@test.com
+# Output: Report generated. Sent to test@test.com
+```
+
+**Valid Usage (Interactive):**
+```bash
+php bin/console app:report:generate
+```
+
+### 4. Declarative Interaction with `#[Ask]`
 
 For simple cases where a missing argument should prompt the user for input, use the `#[Ask]` attribute directly on the parameter.
 
@@ -69,7 +84,7 @@ php bin/console app:hello
 # Output: Hello, Bob!
 ```
 
-### 4. Declarative Interaction with `#[Interact]`
+### 5. Declarative Interaction with `#[Interact]`
 
 For complex interactive flows (like hidden password prompts), the `#[Interact]` attribute marks a method as an interaction handler.
 
@@ -85,5 +100,3 @@ php bin/console app:wizard
 # Prompts: Please enter your API password (User types "hidden-input")
 # Output: Password received (hashed): <md5_hash>
 ```
-
-

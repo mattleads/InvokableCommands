@@ -4,6 +4,7 @@ namespace App\Command;
 
 use App\DTO\ReportInput;
 use App\Service\ReportGenerator;
+use App\Attribute\ValidateInput;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Interact;
 use Symfony\Component\Console\Attribute\MapInput;
@@ -34,7 +35,7 @@ class GenerateReportCommand extends Command
 
     public function __invoke(
         OutputInterface $output,
-        #[MapInput] ReportInput $input
+        #[MapInput, ValidateInput] ReportInput $input
     ): int {
         $this->generator->generate($input);
 
